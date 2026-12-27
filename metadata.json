@@ -1,0 +1,6 @@
+{
+  "name": "Winfield School System",
+  "description": "Official website of Winfield School System in Township, Lahore — 25 Years of Excellence, PG to Matric education, and dedicated Girls-Only 9th & 10th classes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
