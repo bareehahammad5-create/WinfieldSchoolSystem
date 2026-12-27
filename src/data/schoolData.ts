@@ -1,10 +1,8 @@
-import heroInteriorImg from '../assets/images/hero_students_interior_1798366400860.jpg';
-import girlsMatricImg from '../assets/images/girls_matric_class_1798365509297.jpg';
-import matricSeniorStudyImg from '../assets/images/matric_senior_study_1798366401513.jpg';
-import preschoolPrimaryImg from '../assets/images/preschool_primary_learning_1798365508953.jpg';
-import scienceLabImg from '../assets/images/science_lab_learning_1798365511838.jpg';
-import computerLabImg from '../assets/images/computer_lab_education_1798365508829.jpg';
-import libraryImg from '../assets/images/school_library_reading_1798365510024.jpg';
+import winfieldExhibitionImg from '../assets/images/winfield_exhibition_enhanced_1798372074945.jpg';
+import winfieldSportsGroundImg from '../assets/images/winfield_sports_ground_enhanced_1798372077277.jpg';
+import winfieldStudyTripImg from '../assets/images/winfield_study_trip_enhanced_1798372076868.jpg';
+import winfieldSpeechEventImg from '../assets/images/winfield_speech_event_enhanced_1798372077403.jpg';
+import winfieldSportsGalaImg from '../assets/images/winfield_sports_gala_enhanced_1798372077223.jpg';
 
 const PUBLIC_BASE = import.meta.env.BASE_URL;
 
@@ -29,13 +27,11 @@ export const SCHOOL_INFO = {
 } as const;
 
 export const SCHOOL_IMAGES = {
-  heroInterior: heroInteriorImg,
-  girlsMatric: girlsMatricImg,
-  matricSeniorStudy: matricSeniorStudyImg,
-  preschoolPrimary: preschoolPrimaryImg,
-  scienceLab: scienceLabImg,
-  computerLab: computerLabImg,
-  library: libraryImg,
+  heroMain: winfieldStudyTripImg,
+  speechEvent: winfieldSpeechEventImg,
+  exhibition: winfieldExhibitionImg,
+  sportsGala: winfieldSportsGalaImg,
+  sportsGround: winfieldSportsGroundImg,
   officialFlyer: `${PUBLIC_BASE}assets/aistudio/winsfield_school_efec072a.jpg`,
 } as const;
 
@@ -65,33 +61,33 @@ export interface ProgramCardItem {
   girlsOnly?: boolean;
 }
 
-/** Crisp 5-card row mirroring the reference layout */
+/** Crisp 5-card row powered entirely by enhanced real Winfield photography */
 export const PROGRAM_CARDS: ProgramCardItem[] = [
   {
     id: 'pre-school',
     title: 'Pre-School',
     tagline: 'Play. Explore. Grow.',
     grades: 'Playgroup – Prep',
-    image: SCHOOL_IMAGES.preschoolPrimary,
-    imageAlt: 'Young Pakistani children learning with alphabet blocks and books',
+    image: SCHOOL_IMAGES.exhibition,
+    imageAlt: 'Winfield students showcasing their dinosaur science project exhibition',
     inquiryClass: 'Playgroup (Pre-School)',
   },
   {
     id: 'primary',
     title: 'Primary School',
-    tagline: 'Build Strong Foundations',
+    tagline: 'Confidence & Expression',
     grades: 'Grades 1 – 5',
-    image: SCHOOL_IMAGES.library,
-    imageAlt: 'Students reading attentively in the sunlit oak school library',
+    image: SCHOOL_IMAGES.speechEvent,
+    imageAlt: 'Winfield boys in navy tracksuits speaking into a microphone at a school event',
     inquiryClass: 'Grade 1 (Primary)',
   },
   {
     id: 'middle',
     title: 'Middle School',
-    tagline: 'Discover. Think. Lead.',
+    tagline: 'Teamwork. Energy. Growth.',
     grades: 'Grades 6 – 8',
-    image: SCHOOL_IMAGES.scienceLab,
-    imageAlt: 'Students wearing lab coats observing a guided science experiment',
+    image: SCHOOL_IMAGES.sportsGala,
+    imageAlt: 'Winfield School teachers and students holding the Sports Gala 23 banner with balloons',
     inquiryClass: 'Grade 6 (Middle)',
   },
   {
@@ -99,8 +95,8 @@ export const PROGRAM_CARDS: ProgramCardItem[] = [
     title: '9th Class',
     tagline: 'Girls-Only Senior Wing',
     grades: 'Matric Part I',
-    image: SCHOOL_IMAGES.girlsMatric,
-    imageAlt: 'Senior Pakistani schoolgirls studying together in a bright classroom',
+    image: SCHOOL_IMAGES.sportsGround,
+    imageAlt: 'Winfield students and teachers gathered on the sunny school ground',
     inquiryClass: '9th Class (Girls-Only)',
     girlsOnly: true,
   },
@@ -109,8 +105,8 @@ export const PROGRAM_CARDS: ProgramCardItem[] = [
     title: '10th Class',
     tagline: 'Girls-Only Senior Wing',
     grades: 'Matric Part II',
-    image: SCHOOL_IMAGES.matricSeniorStudy,
-    imageAlt: 'Focused Pakistani schoolgirls writing notes and reviewing textbooks',
+    image: SCHOOL_IMAGES.heroMain,
+    imageAlt: 'Winfield School System students on an educational study trip in Lahore',
     inquiryClass: '10th Class (Girls-Only)',
     girlsOnly: true,
   },
@@ -140,32 +136,32 @@ export interface CampusLifeItem {
 
 export const CAMPUS_LIFE_ITEMS: CampusLifeItem[] = [
   {
-    id: 'classrooms',
-    title: 'Modern Classrooms',
-    caption: 'Bright, orderly, and naturally lit classrooms built for attentive daily learning.',
-    image: SCHOOL_IMAGES.heroInterior,
-    imageAlt: 'Smiling students inside a bright sunlit classroom',
+    id: 'study-trip',
+    title: 'Educational Study Trips',
+    caption: 'Memorable Winfield student group visit exploring Lahore’s historic heritage together.',
+    image: SCHOOL_IMAGES.heroMain,
+    imageAlt: 'Winfield students group photograph at a historic Lahore monument',
   },
   {
-    id: 'science',
-    title: 'Science Learning',
-    caption: 'Guided laboratory observation connecting textbook theory with careful practical discovery.',
-    image: SCHOOL_IMAGES.scienceLab,
-    imageAlt: 'Pakistani students conducting a supervised science experiment',
+    id: 'sports-gala',
+    title: 'Annual Sports Gala',
+    caption: 'Teachers and students celebrating sportsmanship, teamwork, and school spirit.',
+    image: SCHOOL_IMAGES.sportsGala,
+    imageAlt: 'Winfield School Sports Gala 23 banner with faculty and students',
   },
   {
-    id: 'computer',
-    title: 'Computer Education',
-    caption: 'Clean modern workstation sessions building foundational digital fluency and skills.',
-    image: SCHOOL_IMAGES.computerLab,
-    imageAlt: 'Students focused on computer education in a modern lab',
+    id: 'exhibitions',
+    title: 'Creative Exhibitions',
+    caption: 'Hands-on classroom projects bringing curiosity and discovery to life.',
+    image: SCHOOL_IMAGES.exhibition,
+    imageAlt: 'Winfield students displaying dinosaur science models',
   },
   {
-    id: 'library',
-    title: 'Library & Reading',
-    caption: 'A serene oak reading space encouraging Urdu and English reading discipline.',
-    image: SCHOOL_IMAGES.library,
-    imageAlt: 'Students reading quietly in the sunlit oak school library',
+    id: 'student-voice',
+    title: 'Events & Public Speaking',
+    caption: 'Helping young learners build stage confidence, clarity, and leadership.',
+    image: SCHOOL_IMAGES.speechEvent,
+    imageAlt: 'Winfield boys presenting with a microphone in front of the school banner',
   },
 ];
 

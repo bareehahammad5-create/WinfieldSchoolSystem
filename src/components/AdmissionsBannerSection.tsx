@@ -16,8 +16,8 @@ export function AdmissionsBannerSection({ onEnquire }: AdmissionsBannerSectionPr
       {/* Center blended student photo echoing the reference navy banner */}
       <div className="pointer-events-none hidden md:block absolute inset-y-0 left-[34%] right-[24%]">
         <SafeImage
-          src={SCHOOL_IMAGES.girlsMatric}
-          alt="Senior Pakistani schoolgirls studying together at Winfield School System"
+          src={SCHOOL_IMAGES.sportsGround}
+          alt="Winfield School System teachers and students gathered on the sunny campus ground"
           fallbackTitle="Admissions Open"
           className="w-full h-full object-cover object-center opacity-85"
         />

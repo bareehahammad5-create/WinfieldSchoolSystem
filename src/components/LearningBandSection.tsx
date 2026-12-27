@@ -63,13 +63,13 @@ export function LearningBandSection({ onDiscover, onApply }: LearningBandSection
             </button>
           </Reveal>
 
-          {/* Center: Wide interior oak library photograph (no exterior mansion) */}
+          {/* Center: Enhanced real Winfield student speaking event photo */}
           <Reveal delayMs={80} className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden shadow-[0_14px_34px_rgba(11,37,75,0.1)] border border-white aspect-[16/10] bg-[#EEF5FB]">
+            <div className="rounded-2xl overflow-hidden shadow-[0_14px_34px_rgba(11,37,75,0.1)] border border-white aspect-[4/3] bg-[#EEF5FB]">
               <SafeImage
-                src={SCHOOL_IMAGES.library}
-                alt="Pakistani students reading quietly in the sunlit oak library at Winfield School System"
-                fallbackTitle="Winfield Library & Study"
+                src={SCHOOL_IMAGES.speechEvent}
+                alt="Winfield boys in navy tracksuits presenting with a microphone in front of the Winfield School System banner"
+                fallbackTitle="Winfield Student Events"
                 className="w-full h-full object-cover object-center"
               />
             </div>
@@ -125,8 +125,8 @@ export function LearningBandSection({ onDiscover, onApply }: LearningBandSection
               <div className="flex items-center gap-3 min-w-0">
                 <div className="h-12 w-20 rounded-lg overflow-hidden shrink-0 bg-[#EEF5FB]">
                   <SafeImage
-                    src={SCHOOL_IMAGES.girlsMatric}
-                    alt="Senior Winfield students studying together"
+                    src={SCHOOL_IMAGES.sportsGala}
+                    alt="Winfield School Sports Gala celebration"
                     fallbackTitle="Winfield"
                     className="w-full h-full object-cover"
                   />

@@ -23,8 +23,8 @@ export function HeroSection({ onApply, onExplore }: HeroSectionProps) {
       {/* Right-aligned sunlit classroom photo smoothly fading into the airy left canvas */}
       <div className="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[62%]">
         <SafeImage
-          src={SCHOOL_IMAGES.heroInterior}
-          alt="Smiling Pakistani students in neat navy and white uniforms inside a bright modern classroom"
+          src={SCHOOL_IMAGES.heroMain}
+          alt="Winfield School System students gathered together on an educational study trip in Lahore"
           loading="eager"
           fallbackTitle="Winfield School System"
           className="w-full h-full object-cover object-center"
@@ -104,10 +104,10 @@ export function HeroSection({ onApply, onExplore }: HeroSectionProps) {
         </div>
 
         {/* Mobile/tablet interior hero photo */}
-        <div className="lg:hidden mt-10 rounded-2xl overflow-hidden shadow-[0_14px_34px_rgba(11,37,75,0.12)] border border-white aspect-[16/10]">
+        <div className="lg:hidden mt-10 rounded-2xl overflow-hidden shadow-[0_14px_34px_rgba(11,37,75,0.12)] border border-white aspect-[4/3]">
           <SafeImage
-            src={SCHOOL_IMAGES.heroInterior}
-            alt="Smiling Pakistani students in neat navy and white uniforms inside a bright modern classroom"
+            src={SCHOOL_IMAGES.heroMain}
+            alt="Winfield School System students gathered together on an educational study trip in Lahore"
             loading="eager"
             fallbackTitle="Winfield School System"
             className="w-full h-full object-cover object-center"
