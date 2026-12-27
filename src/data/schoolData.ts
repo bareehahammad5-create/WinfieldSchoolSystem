@@ -1,3 +1,13 @@
+import heroInteriorImg from '../assets/images/hero_students_interior_1798366400860.jpg';
+import girlsMatricImg from '../assets/images/girls_matric_class_1798365509297.jpg';
+import matricSeniorStudyImg from '../assets/images/matric_senior_study_1798366401513.jpg';
+import preschoolPrimaryImg from '../assets/images/preschool_primary_learning_1798365508953.jpg';
+import scienceLabImg from '../assets/images/science_lab_learning_1798365511838.jpg';
+import computerLabImg from '../assets/images/computer_lab_education_1798365508829.jpg';
+import libraryImg from '../assets/images/school_library_reading_1798365510024.jpg';
+
+const PUBLIC_BASE = import.meta.env.BASE_URL;
+
 export const SCHOOL_INFO = {
   name: 'Winfield School System',
   shortName: 'Winfield',
@@ -9,25 +19,25 @@ export const SCHOOL_INFO = {
   primaryPhone: '30404020166',
   secondaryPhone: '03004600509',
   facebookUrl: 'https://www.facebook.com/WinfieldSchoolSystem/',
-  logoSrc: '/assets/aistudio/school_logo_4518e6b9.png',
-  flyerSrc: '/assets/aistudio/winsfield_school_efec072a.jpg',
+  logoSrc: `${PUBLIC_BASE}assets/aistudio/school_logo_4518e6b9.png`,
+  flyerSrc: `${PUBLIC_BASE}assets/aistudio/winsfield_school_efec072a.jpg`,
   mapsSearchUrl:
     'https://www.google.com/maps/search/?api=1&query=30%2C+10%2C+Township+Block+5%2C+Sector+A-2%2C+Lahore%2C+Pakistan',
 } as const;
 
 /**
- * All images are verified local interior school photographs and official uploaded brand assets.
- * The previous exterior building photograph has been intentionally removed.
+ * All images are bundled local interior school photographs and official uploaded brand assets.
+ * Static ES imports and BASE_URL ensure zero broken images on GitHub Pages subpaths.
  */
 export const SCHOOL_IMAGES = {
-  heroInterior: '/src/assets/images/hero_students_interior_1798366400860.jpg',
-  girlsMatric: '/src/assets/images/girls_matric_class_1798365509297.jpg',
-  matricSeniorStudy: '/src/assets/images/matric_senior_study_1798366401513.jpg',
-  preschoolPrimary: '/src/assets/images/preschool_primary_learning_1798365508953.jpg',
-  scienceLab: '/src/assets/images/science_lab_learning_1798365511838.jpg',
-  computerLab: '/src/assets/images/computer_lab_education_1798365508829.jpg',
-  library: '/src/assets/images/school_library_reading_1798365510024.jpg',
-  officialFlyer: '/assets/aistudio/winsfield_school_efec072a.jpg',
+  heroInterior: heroInteriorImg,
+  girlsMatric: girlsMatricImg,
+  matricSeniorStudy: matricSeniorStudyImg,
+  preschoolPrimary: preschoolPrimaryImg,
+  scienceLab: scienceLabImg,
+  computerLab: computerLabImg,
+  library: libraryImg,
+  officialFlyer: `${PUBLIC_BASE}assets/aistudio/winsfield_school_efec072a.jpg`,
 } as const;
 
 export interface NavItem {
