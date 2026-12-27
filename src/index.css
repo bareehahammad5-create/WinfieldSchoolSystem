@@ -1,24 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #082B63;
-  --color-navy-deep: #051D44;
+  --color-navy: #0B254B;
+  --color-navy-deep: #071A36;
   --color-royal: #123F85;
-  --color-gold: #D8AD38;
-  --color-gold-hover: #C49827;
-  --color-gold-text: #8F6B0E;
-  --color-surface: #F5F8FC;
+  --color-gold: #F4C430;
+  --color-gold-warm: #E5A918;
+  --color-gold-hover: #E0B222;
+  --color-gold-text: #8F6808;
+  --color-sky-soft: #EEF5FB;
+  --color-surface: #F7F9FC;
   --color-ink: #17263D;
-  --color-ink-muted: #4A5B75;
+  --color-ink-muted: #52627A;
 
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Caveat", cursive;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
     color: var(--color-ink);
     background-color: #FFFFFF;
   }
@@ -28,21 +31,24 @@
     text-wrap: balance;
   }
 
+  .font-hand {
+    font-family: var(--font-script);
+  }
+
   button, a {
     cursor: pointer;
   }
 
   :focus-visible {
-    outline: 2px solid #D8AD38;
+    outline: 2px solid #F4C430;
     outline-offset: 2px;
   }
 }
 
-/* Smooth hero & hover choreography */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -50,25 +56,12 @@
   }
 }
 
-@keyframes subtleFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 .animate-fade-up {
-  animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-up-delay {
-  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
-}
-
-.animate-float-gentle {
-  animation: subtleFloat 5.5s ease-in-out infinite;
+  animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
 }
 
 /* 3D card perspective helpers */
@@ -78,21 +71,21 @@
 
 .tilt-card {
   transform-style: preserve-3d;
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
 .tilt-sheen {
   pointer-events: none;
   opacity: 0;
-  transition: opacity 280ms ease;
+  transition: opacity 260ms ease;
 }
 
 .tilt-card:hover .tilt-sheen {
   opacity: 1;
 }
 
-/* Gold shimmer underline hover link */
+/* Smooth golden underline on nav links */
 .nav-link-underline {
   position: relative;
 }
@@ -104,7 +97,7 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  background-color: #D8AD38;
+  background-color: #E5A918;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -120,8 +113,7 @@
     scroll-behavior: auto;
   }
   .animate-fade-up,
-  .animate-fade-up-delay,
-  .animate-float-gentle {
+  .animate-fade-up-delay {
     animation: none;
   }
   .tilt-card {

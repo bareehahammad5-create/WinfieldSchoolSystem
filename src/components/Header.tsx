@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Mail, Menu, Phone, X } from 'lucide-react';
 import { NAV_ITEMS, SCHOOL_INFO } from '../data/schoolData';
 import { SchoolLogo } from './SchoolLogo';
 import { FacebookIcon } from './FacebookIcon';
@@ -14,7 +14,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 14);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -34,15 +34,54 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
 
   return (
     <>
+      {/* Slim deep navy top utility bar matching the reference */}
+      <div className="hidden md:block bg-[#0B254B] text-white text-[12px]">
+        <div className="mx-auto max-w-[1280px] px-6 h-9 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-white/90 whitespace-nowrap">
+            <span className="text-[#F4C430] font-semibold">Admissions Open</span>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
+            <span>Pre-School to Matriculation (Girls-Only 9th &amp; 10th Classes)</span>
+          </div>
+          <div className="flex items-center gap-5 text-white/85 whitespace-nowrap">
+            <a
+              href={`tel:${SCHOOL_INFO.primaryPhone}`}
+              className="inline-flex items-center gap-1.5 hover:text-[#F4C430] transition-colors tabular-nums"
+            >
+              <Phone className="h-3 w-3" aria-hidden="true" />
+              <span>{SCHOOL_INFO.primaryPhone}</span>
+            </a>
+            <a
+              href={`mailto:${SCHOOL_INFO.admissionsEmail}`}
+              className="inline-flex items-center gap-1.5 hover:text-[#F4C430] transition-colors"
+            >
+              <Mail className="h-3 w-3" aria-hidden="true" />
+              <span>{SCHOOL_INFO.admissionsEmail}</span>
+            </a>
+            <a
+              href={SCHOOL_INFO.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#F4C430] transition-colors"
+            >
+              <FacebookIcon className="h-3 w-3" />
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main sticky white header */}
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-200 ${
           scrolled
-            ? 'bg-white/97 backdrop-blur-md border-b border-[#082B63]/12 shadow-[0_4px_20px_rgba(8,43,99,0.06)]'
-            : 'bg-white border-b border-[#082B63]/10'
+            ? 'bg-white/97 backdrop-blur-md shadow-[0_4px_20px_rgba(11,37,75,0.07)] border-b border-[#0B254B]/10'
+            : 'bg-white border-b border-[#0B254B]/8'
         }`}
       >
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
-          {/* Left: Official crest + brand title + tagline */}
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 h-[72px] flex items-center justify-between gap-6">
+          {/* Left: Official crest + wordmark */}
           <a
             href="#home"
             onClick={(e) => {
@@ -52,18 +91,18 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
             className="flex items-center gap-2.5 shrink-0 min-w-0 group"
             aria-label="Winfield School System Home"
           >
-            <SchoolLogo className="h-11 w-11 sm:h-12 sm:w-12 transition-transform duration-300 group-hover:scale-105" />
+            <SchoolLogo className="h-11 w-11 transition-transform duration-300 group-hover:scale-105" />
             <div className="leading-tight whitespace-nowrap">
-              <div className="font-serif font-bold text-[19px] sm:text-[21px] text-[#082B63] tracking-tight">
-                {SCHOOL_INFO.name}
+              <div className="font-serif font-bold text-[19px] sm:text-[21px] text-[#0B254B] tracking-tight">
+                {SCHOOL_INFO.shortName}
               </div>
-              <div className="text-[11px] font-medium text-[#8F6B0E] tracking-[0.07em]">
-                {SCHOOL_INFO.slogan}
+              <div className="text-[10px] font-semibold text-[#52627A] tracking-[0.14em] uppercase">
+                School System
               </div>
             </div>
           </a>
 
-          {/* Center: 6 concise single-line navigation links */}
+          {/* Center: Clean single-line links */}
           <nav
             aria-label="Primary navigation"
             className="hidden lg:flex items-center gap-7"
@@ -81,8 +120,8 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
                   }}
                   className={`nav-link-underline py-1.5 text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     isActive
-                      ? 'text-[#082B63]'
-                      : 'text-[#4A5B75] hover:text-[#082B63]'
+                      ? 'text-[#D6960C] font-semibold'
+                      : 'text-[#17263D] hover:text-[#0B254B]'
                   }`}
                 >
                   {item.label}
@@ -91,7 +130,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
             })}
           </nav>
 
-          {/* Right: Facebook icon link + Primary Apply button */}
+          {/* Right: Facebook icon + Signature rounded gold Apply Now button */}
           <div className="flex items-center gap-2.5 shrink-0">
             <a
               href={SCHOOL_INFO.facebookUrl}
@@ -99,9 +138,9 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
               rel="noopener noreferrer"
               aria-label="Winfield School System on Facebook"
               title="Visit us on Facebook"
-              className="hidden sm:inline-flex items-center justify-center h-10 w-10 rounded-lg border border-[#082B63]/14 text-[#1877F2] hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-all duration-200"
+              className="hidden sm:inline-flex items-center justify-center h-9 w-9 rounded-full bg-[#F7F9FC] border border-[#0B254B]/10 text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition-colors duration-200"
             >
-              <FacebookIcon className="h-[18px] w-[18px]" />
+              <FacebookIcon className="h-4 w-4" />
             </a>
 
             <a
@@ -110,9 +149,10 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
                 e.preventDefault();
                 handleLinkClick('admissions-form');
               }}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D8AD38] text-[#082B63] text-[13.5px] font-semibold whitespace-nowrap shrink-0 hover:bg-[#C49827] hover:-translate-y-0.5 transition-all duration-150 shadow-[0_3px_12px_rgba(216,173,56,0.3)]"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#F4C430] text-[#0B254B] text-[13.5px] font-semibold whitespace-nowrap shrink-0 hover:bg-[#E0B222] hover:-translate-y-0.5 transition-all duration-150 shadow-[0_3px_12px_rgba(244,196,48,0.38)]"
             >
-              Apply Now
+              <span>Apply Now</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
 
             <button
@@ -121,7 +161,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-[#082B63]/15 text-[#082B63] hover:bg-[#F5F8FC] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg border border-[#0B254B]/15 text-[#0B254B] hover:bg-[#F7F9FC] transition-colors"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -138,7 +178,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
         }`}
       >
         <div
-          className="absolute inset-0 bg-[#051D44]/55 backdrop-blur-xs"
+          className="absolute inset-0 bg-[#071A36]/55 backdrop-blur-xs"
           onClick={() => setMobileOpen(false)}
         />
         <nav
@@ -147,14 +187,14 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
             mobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="flex items-center justify-between px-5 h-[72px] border-b border-[#082B63]/10">
+          <div className="flex items-center justify-between px-5 h-[72px] border-b border-[#0B254B]/10">
             <div className="flex items-center gap-2.5">
               <SchoolLogo className="h-10 w-10" />
               <div className="leading-tight">
-                <div className="font-serif font-bold text-[17px] text-[#082B63]">
+                <div className="font-serif font-bold text-[17px] text-[#0B254B]">
                   {SCHOOL_INFO.name}
                 </div>
-                <div className="text-[11px] font-medium text-[#8F6B0E]">
+                <div className="text-[11px] font-medium text-[#8F6808]">
                   {SCHOOL_INFO.slogan}
                 </div>
               </div>
@@ -163,7 +203,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="inline-flex items-center justify-center h-10 w-10 rounded-lg text-[#082B63] hover:bg-[#F5F8FC] transition-colors"
+              className="h-10 w-10 inline-flex items-center justify-center rounded-lg text-[#0B254B] hover:bg-[#F7F9FC]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -180,37 +220,36 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
                     e.preventDefault();
                     handleLinkClick(item.id);
                   }}
-                  className={`py-3.5 text-[15px] font-medium border-b border-[#082B63]/8 flex items-center justify-between transition-colors ${
-                    isActive
-                      ? 'text-[#082B63] font-semibold'
-                      : 'text-[#4A5B75] hover:text-[#082B63]'
+                  className={`py-3.5 text-[15px] font-medium border-b border-[#0B254B]/8 flex items-center justify-between ${
+                    isActive ? 'text-[#0B254B] font-semibold' : 'text-[#52627A]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D8AD38]" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F4C430]" aria-hidden="true" />
                   )}
                 </a>
               );
             })}
           </div>
 
-          <div className="p-5 border-t border-[#082B63]/10 bg-[#F5F8FC] space-y-2.5">
+          <div className="p-5 border-t border-[#0B254B]/10 bg-[#F7F9FC] space-y-2.5">
             <a
               href="#admissions-form"
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('admissions-form');
               }}
-              className="w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#D8AD38] text-[#082B63] text-[14px] font-semibold hover:bg-[#C49827] transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F4C430] text-[#0B254B] text-[14px] font-semibold"
             >
-              Apply for Admission
+              <span>Apply Now</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={SCHOOL_INFO.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#1877F2]/30 bg-white text-[#1877F2] text-[13.5px] font-semibold hover:bg-[#1877F2] hover:text-white transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#1877F2]/30 bg-white text-[#1877F2] text-[13.5px] font-semibold"
             >
               <FacebookIcon className="h-4 w-4" />
               <span>Follow on Facebook</span>
